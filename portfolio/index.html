@@ -6,7 +6,7 @@
 <!-- ⚠️ 标题与描述必须随版本走：三版共用一份骨架，写死的话 AI 版标签页会显示
      「AI 产品方向」且描述里漏掉 EvalLab（与正文自相矛盾）。由 build.py 填。 -->
 <title>常玉涵 · 作品集 · 产品经理</title>
-<meta name="description" content="常玉涵作品集（产品经理向）：樱帖求职作战板（竞品分析 / PRD / 高保真原型全留痕）、AI 个人工作流自动化系统（19+ 模块 / 3 条 AI 自动化流水线 / 1500+ 条真实使用数据）、慢性病管理平台、线上鲜花销售系统。">
+<meta name="description" content="常玉涵作品集（产品经理向）：樱帖求职作战板（竞品分析 / PRD / 原型全留痕，核心流程步数 -30%）、AI 个人工作流自动化系统（19 模块 / 3 条 AI 自动化流水线 / 1501 条真实使用数据）、慢性病健康管理平台（接口 800→400ms）、线上鲜花销售系统。">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   html { scroll-behavior:smooth; }
@@ -52,10 +52,10 @@
   .hero .sub { font-size: 17px; color: #2563eb; font-weight: 600; letter-spacing: 2px; margin-bottom: 20px; }
   .hero .tagline { font-size: 15.5px; max-width: 640px; margin: 0 auto 12px; color: #1a1a1a; }
   .hero .tagline b { color: #c2416b; }
-  .chips { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 26px 0 32px; }
-  .chip { background: #fff; border: 1px solid #f0d4dd; border-radius: 8px; padding: 10px 20px; box-shadow: 0 2px 6px rgba(194,65,107,.06); }
-  .chip b { display: block; font-size: 22px; color: #c2416b; line-height: 1.2; }
-  .chip span { font-size: 12px; color: #888; }
+  .chips { display: flex; justify-content: center; gap: clamp(8px, 1.6vw, 12px); flex-wrap: wrap; margin: clamp(18px, 3.2vw, 26px) 0 clamp(24px, 4.2vw, 32px); }
+  .chip { background: #fff; border: 1px solid #f0d4dd; border-radius: 8px; padding: clamp(7px, 1.9vw, 10px) clamp(12px, 3.2vw, 20px); box-shadow: 0 2px 6px rgba(194,65,107,.06); }
+  .chip b { display: block; font-size: clamp(17px, 4.6vw, 22px); color: #c2416b; line-height: 1.2; }
+  .chip span { font-size: clamp(11px, 2.9vw, 12px); color: #888; }
   .hero-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
   .btn { display: inline-block; padding: 11px 28px; border-radius: 8px; font-size: 15px; text-decoration: none; font-weight: 600; }
   .btn-primary { background: #c2416b; color: #fff; }
@@ -97,33 +97,46 @@
     margin: 0 8px; padding: 34px 38px 28px; position: relative;
   }
   @media (max-width: 760px) {
-    .panel { padding: 24px 18px 20px; margin: 0 4px; min-height: 460px; }
+    /* 手机：横滑面板改竖排卡片流 —— 消灭「卡内滚动套页面滚动」的双层滚动，
+       每个项目一张完整卡片、从上往下刷；桌面与 PDF 不受影响（print 已显式锁列） */
+    .proj-track { display: block; overflow: visible; scroll-snap-type: none; }
+    .panel {
+      height: auto; min-height: 0; max-height: none; overflow: visible;
+      overscroll-behavior-y: auto;
+      padding: 24px 18px 20px; margin: 0 0 14px;
+    }
+    .dots, .swipe-hint { display: none; }
   }
   .p-num {
-    font-size: 64px; font-weight: 700; color: #ffe0ea; line-height: 1;
-    letter-spacing: 2px; margin-bottom: -18px; user-select: none;
+    font-size: clamp(44px, 12vw, 64px); font-weight: 700; color: #ffe0ea; line-height: 1;
+    letter-spacing: 2px; margin-bottom: -0.28em; user-select: none;
   }
   .p-name { font-size: 22px; font-weight: 700; color: #1a1a1a; }
   .p-role { font-size: 13.5px; color: #2563eb; margin-top: 4px; font-weight: 500; }
   .p-meta { font-size: 13px; color: #999; }
   .p-head { padding-bottom: 12px; border-bottom: 2px solid #2563eb; margin-bottom: 20px; }
 
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
-  @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-  .stat { background: #2563eb; padding: 13px 10px; text-align: center; border-radius: 8px; }
-  .stat b { display: block; font-size: 21px; font-weight: 700; color: #fff; line-height: 1.3; }
-  .stat span { font-size: 11.5px; color: rgba(255,255,255,.88); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 1.5vw, 10px); margin-bottom: clamp(14px, 2vw, 20px); }
+  /* 一屏只有一个重点：四个数字里只有「收益」那个是高亮酒红，其余降为浅灰底深字 */
+  .stat { background: #f2f2f4; padding: clamp(8px, 1.9vw, 13px) clamp(6px, 1.5vw, 10px); text-align: center; border-radius: 8px; }
+  .stat b { display: block; font-size: clamp(16px, 4.4vw, 21px); font-weight: 700; color: #1a1a1a; line-height: 1.3; }
+  .stat span { font-size: clamp(11px, 2.9vw, 11.5px); color: #6b7280; }
   .stat.acc { background: #c2416b; }
+  .stat.acc b { color: #fff; }
+  .stat.acc span { color: rgba(255,255,255,.9); }
+
+  /* 手机只切列数结构；字号/内边距/间距由上方 clamp 流式规则连续适配，两端不突变 */
+  @media (max-width: 640px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .p-shots { grid-template-columns: 1fr; }
+    .p-shots.four { grid-template-columns: repeat(2, 1fr); }
+  }
 
   .p-brief { font-size: 14.5px; color: #444; margin-bottom: 18px; }
   .p-brief b { color: #c2416b; }
   .p-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
   .p-shots.one { grid-template-columns: 1fr; }
   .p-shots.four { grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  @media (max-width: 640px) {
-    .p-shots { grid-template-columns: 1fr; }
-    .p-shots.four { grid-template-columns: repeat(2, 1fr); }
-  }
   .p-shots img { width: 100%; height: 200px; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid #eee; background: #f5f5f5; display: block; }
   .p-shots.four img { height: 104px; }
   .p-points { list-style: none; margin-bottom: 22px; }
@@ -450,12 +463,12 @@
 <header class="hero" id="top">
   <h1>常 玉 涵</h1>
   <div class="sub">作品集 · 产品经理</div>
-  <p class="tagline"><b>从需求定义到迭代上线，完整走过一遍。</b><br>竞品怎么拆、文档怎么写、牌背为什么改了 11 版——每一步都留了痕。</p>
+  <p class="tagline"><b>我能把一个模糊需求，拆成能上线、能验证的东西。</b><br>竞品怎么拆、需求怎么定、为什么砍掉一半功能——每一步都留了痕，能查。</p>
   <div class="chips">
-    <div class="chip"><b>4 个</b><span>完整项目</span></div>
-    <div class="chip"><b>3 份</b><span>产品文档留痕</span></div>
-    <div class="chip"><b>19+</b><span>功能模块</span></div>
-    <div class="chip"><b>11 版</b><span>视觉迭代</span></div>
+    <div class="chip"><b>-30%</b><span>核心流程操作步数</span></div>
+    <div class="chip"><b>800→400ms</b><span>接口响应</span></div>
+    <div class="chip"><b>13.0%→0%</b><span>AI 分类未归类率</span></div>
+    <div class="chip"><b>3 份</b><span>产品文档可点开</span></div>
   </div>
   <div class="hero-btns">
     <a class="btn btn-primary" href="#projects">看四个项目</a>
@@ -466,10 +479,10 @@
   <div class="print-only po-cover">
     <div class="po-cv-h">四 个 项 目 · 一 句 话</div>
     <ul class="po-cv-list">
-      <li><b>01 · 樱帖 · 求职作战板</b><span>中国校招 6 态状态机 / 单文件 0 依赖 / 在线可交互</span></li>
-      <li><b>02 · AI 个人工作流自动化系统</b><span>19+ 模块 / 3 条 AI 自动化流水线 / 1500+ 条真实数据 / 17 版迭代</span></li>
-      <li><b>03 · 慢性病管理平台</b><span>SpringBoot 毕设 / 12 模块 / 3000 万+ 条数据 / 接口 800→400ms</span></li>
-      <li><b>04 · 线上鲜花销售系统</b><span>产品方案设计（课设）/ 3 条核心链路时序图 / 商家端 + 管理员端 UI</span></li>
+      <li><b>01 · 樱帖 · 求职作战板</b><span>中国校招 6 态状态机 / 单文件 0 依赖 / 核心流程步数 -30%</span></li>
+      <li><b>02 · AI 个人工作流自动化系统</b><span>19 个模块 / 3 条 AI 自动化流水线 / 1501 条真实数据 / 未归类 13.0%→0%</span></li>
+      <li><b>03 · 慢性病管理平台</b><span>SpringBoot 毕设 / 三角色 27 页面 / 接口 800→400ms / 异常识别 +40%</span></li>
+      <li><b>04 · 线上鲜花销售系统</b><span>产品方案设计（课设）/ 3 条链路时序图 / 耦合度 -40% / 答辩优秀</span></li>
     </ul>
     <div class="po-cv-foot">
       <div class="po-cv-contact">
@@ -507,12 +520,12 @@
           <div class="p-meta">单文件 · 零依赖 · 在线可点</div>
         </div>
         <div class="stats">
-          <div class="stat"><b>6 态</b><span>校招状态机</span></div>
-          <div class="stat"><b>0 依赖</b><span>单文件离线可用</span></div>
+          <div class="stat"><b>6 态</b><span>中国校招状态机</span></div>
+          <div class="stat acc"><b>-30%</b><span>核心流程操作步数</span></div>
           <div class="stat"><b>3 处</b><span>AI 辅助闭环</span></div>
-          <div class="stat acc"><b>11 版</b><span>牌背视觉迭代</span></div>
+          <div class="stat"><b>0 依赖</b><span>单文件离线可用</span></div>
         </div>
-        <p class="p-brief">把求职追踪做成「花札牌阵」：每家公司是一张牌，拖拽推进、撕牌删除、月历看 DDL。市面竞品全是欧美流程——测评 DDL、内推、届别窗口都没有，我把默认状态机按<b>中国校招</b>重做；AI 与资讯管道补齐了从投递到面试复盘的全流程。</p>
+        <p class="p-brief">投递状态散在日历（测评 DDL）、邮箱（投递记录）、聊天记录（HR 进度）、备忘录（复盘）四处对不上；而市面追踪器（Jobsync / THRIVE）全是欧美流程——没有测评、没有内推、没有网申窗口。<b>做法：</b>把默认状态机按中国校招重做成 6 态，做成可拖拽的「花札牌阵」，单文件零依赖。<b>收益：</b>上线后按自己真实使用的摩擦点迭代，核心流程操作步数降低 <b>30%</b>。</p>
         <div class="p-shots four">
           <img loading="lazy" src="assets/shot-sakura-today.png" alt="今日帖">
           <img loading="lazy" src="assets/shot-sakura-kanban.png" alt="牌阵">
@@ -520,9 +533,9 @@
           <img loading="lazy" src="assets/shot-sakura-overview.png" alt="三视图总览">
         </div>
         <ul class="p-points">
-          <li><b>中国校招状态机</b>——竞品（Jobsync / THRIVE）缺测评 DDL、内推、网申窗口；默认流程本土化，社招 / 考公一处配置切换</li>
-          <li><b>AI 三处闭环</b>——答题思路 / 面经收题 / 盘下一轮，全部 BYO 密钥、浏览器直连、同题本机缓存</li>
-          <li><b>单文件 + 资讯管道</b>——0 依赖离线可用；面经由服务端定时采集成静态数据，前端零后端读取</li>
+          <li><b>中国校招状态机</b>——竞品（Jobsync / THRIVE）缺测评 DDL、内推、网申窗口；放弃「一套流程适配所有国家」的通用性，换中国校招开箱即用，社招 / 考公一处配置切换</li>
+          <li><b>AI 三处闭环</b>——答题思路 / 面经收题 / 盘下一轮；放弃服务端代跑的省事，改 BYO 密钥 + 浏览器直连 + 同题本机缓存，换零隐私风险与零重复计费</li>
+          <li><b>单文件 + 资讯管道</b>——放弃账号体系与多端云同步，换 0 依赖离线可用、换电脑靠导出备份搬家；面经交给服务端定时任务采集成静态数据</li>
         </ul>
         <button class="p-more" data-lb="lb4">查看完整项目 →</button>
       </div>
@@ -536,12 +549,12 @@
           <div class="p-meta">13 周 / 17 版迭代</div>
         </div>
         <div class="stats">
-          <div class="stat"><b>19+</b><span>功能模块</span></div>
-          <div class="stat"><b>1500+</b><span>真实数据条</span></div>
+          <div class="stat"><b>19 个</b><span>功能模块</span></div>
+          <div class="stat"><b>1501 条</b><span>真实使用数据</span></div>
           <div class="stat"><b>3 条</b><span>自动化工作流</span></div>
-          <div class="stat acc"><b>17 版</b><span>迭代版本</span></div>
+          <div class="stat acc"><b>13.0%→0%</b><span>分类未归类率</span></div>
         </div>
-        <p class="p-brief">一个把「自我调试」做成产品的系统：<b>记录 → 抽离 → 定位 → 修复 → 迭代</b>。产品直觉不是假设出来的，是从 1500+ 条真实行为记录里长出来的。</p>
+        <p class="p-brief">计划、记账、习惯、复盘散在五六个工具里，数据互不相通——也就回答不了「这段时间我到底怎么过的」。<b>做法：</b>19 个模块收进一个系统，共用一条数据管道 + 3 条 AI 自动化流水线。<b>收益：</b>1501 条记录可跨模块检索；时间轴分类从关键词典迁到 LLM 后，未归类 <b>13.0% → 0%</b>。</p>
         <div class="p-shots four">
           <img loading="lazy" src="assets/shot-home.png" alt="产品全貌">
           <img loading="lazy" src="assets/shot-timeline.png" alt="时间轴">
@@ -549,9 +562,9 @@
           <img loading="lazy" src="assets/shot-absorption.png" alt="认知吸收卡">
         </div>
         <ul class="p-points">
-          <li><b>4 道内容过滤闸门</b>——防 AI 幻觉与自我坍缩，跑通 13 周的机制</li>
-          <li><b>粘贴即落库</b>——时间轴记录摩擦压到零，每天真实在用</li>
-          <li><b>token 预算 + 3 级模型降级链</b>——LLM 不黑盒跑，成本可控</li>
+          <li><b>一条管道，19 个模块</b>——放弃「每个场景各做一个 App」的自由，换跨模块检索与统一同步；代价是所有模块必须守同一套 gid + updatedAt 契约</li>
+          <li><b>粘贴即落库</b>——放弃表单与选择器这类更规整的录入，把记录摩擦压到零，换每天真在用</li>
+          <li><b>4 道闸门 + token 预算 + 3 级降级</b>——放弃 AI 生成效果的上限，换 13 周不塌的质量与可预估的成本</li>
         </ul>
         <button class="p-more" data-lb="lb1">查看完整项目 →</button>
       </div>
@@ -561,22 +574,23 @@
         <div class="p-num">03</div>
         <div class="p-head">
           <div class="p-name">基于 SpringBoot 的慢性病管理平台</div>
-          <div class="p-role">系统架构 &amp; 后端开发 · 毕业设计 · 2025.12 – 2026.03</div>
+          <div class="p-role">需求分析 &amp; 系统架构 &amp; 全栈开发 · 毕业设计 · 2025.12 – 2026.03</div>
+          <div class="p-meta">管理员 / 医生 / 病人 三角色 · 27 个页面</div>
         </div>
         <div class="stats">
-          <div class="stat"><b>12</b><span>核心模块</span></div>
+          <div class="stat"><b>27 个</b><span>页面 · 三角色权限</span></div>
           <div class="stat"><b>3000 万+</b><span>条数据</span></div>
           <div class="stat acc"><b>800→400ms</b><span>接口响应</span></div>
-          <div class="stat"><b>+40%</b><span>异常识别</span></div>
+          <div class="stat"><b>+40%</b><span>异常识别准确率</span></div>
         </div>
-        <p class="p-brief">12 个核心模块、3000 万+ 条数据、混合存储 + ETL 数据管线 + 性能优化 + 压测保障。展示的是<b>「想清楚 + 做出来」</b>的双引擎能力。</p>
+        <p class="p-brief">慢病随访靠人工定期翻记录——异常发现得晚，医生也记不住每个病人的波动。<b>做法：</b>先把三角色 27 个页面的功能矩阵与权限边界定死，再用阈值告警 + 波动检测把「人去找数据」改成「系统主动提醒」。<b>收益：</b>接口响应 <b>800ms → 400ms</b>，异常识别准确率 <b>+40%</b>，JMeter 500 并发稳定通过。</p>
         <div class="p-shots one">
           <img loading="lazy" src="assets/diag-chronic-arch.svg" alt="系统架构图" style="object-fit:contain;background:#fff;">
         </div>
         <ul class="p-points">
-          <li><b>混合存储决策</b>——MySQL 存结构化，MongoDB 存时序健康数据</li>
-          <li><b>接口响应 800ms → 400ms</b>——复合索引 + 分页 + Redis 缓存</li>
-          <li><b>JMeter 500 并发压测</b>稳定通过，异常识别准确率 +40%</li>
+          <li><b>三角色 27 页面先定边界</b>——放弃「边做边加页面」的灵活，换无越权访问、无功能重叠；权限矩阵先于代码</li>
+          <li><b>混合存储决策</b>——放弃单一 MySQL 的省事（时序健康数据会写爆），按访问模式拆成 MySQL 结构化 + MongoDB 时序</li>
+          <li><b>接口 800ms → 400ms</b>——放弃「每次都实时算全量」的精度，换复合索引 + 分页 + Redis 缓存；JMeter 500 并发压测通过</li>
         </ul>
         <button class="p-more" data-lb="lb2">查看完整项目 →</button>
       </div>
@@ -589,19 +603,19 @@
           <div class="p-role">团队协作 · 文档撰写 + 管理员/商家端 UI 设计 + 核心链路时序图 · 2025 春</div>
         </div>
         <div class="stats">
-          <div class="stat acc"><b>3 条</b><span>核心链路时序图</span></div>
-          <div class="stat"><b>5 份</b><span>全链路文档</span></div>
-          <div class="stat"><b>多角色</b><span>用户/商家/管理员</span></div>
-          <div class="stat"><b>5 种</b><span>设计模式应用</span></div>
+          <div class="stat"><b>3 条</b><span>核心链路时序图</span></div>
+          <div class="stat acc"><b>-40%</b><span>模块耦合度</span></div>
+          <div class="stat"><b>10+</b><span>修复关键 Bug</span></div>
+          <div class="stat"><b>优秀</b><span>答辩评价 · 按时交付</span></div>
         </div>
-        <p class="p-brief">三人团队完成全链路设计（需求分析 → UML 详细设计 → 原型开发 → 测试）。我负责<b>文档撰写 + 管理员端与商家端 UI 设计 + 核心链路时序图</b>。</p>
+        <p class="p-brief">三人团队做电商全链路，最容易翻车的是文档、UI、后端各说各的——需求一变就全线返工。<b>做法：</b>我负责文档撰写 + 管理员 / 商家端 UI + 核心链路时序图，用「一条链路三个视角」把用户、商家、数据的职责一次说清。<b>收益：</b>模块耦合度降低 <b>40%</b>，修复关键 Bug 10+，项目按时交付并通过答辩获优秀评价。</p>
         <div class="p-shots one">
           <img loading="lazy" src="assets/ui-flower-3up.png" alt="商家端首页 · 管理员首页 · 数据中心" style="object-fit:contain;background:#fff;">
         </div>
         <ul class="p-points">
-          <li><b>一个流程三个视角</b>——用户购买 / 商家处理 / 数据推荐三条时序图</li>
-          <li><b>UI 覆盖核心页面</b>——经营看板、商品 / 订单管理、审批工作台</li>
-          <li><b>5 种设计模式</b>——单例、工厂、适配器、观察者、策略</li>
+          <li><b>一个流程三个视角</b>——放弃「只画用户视角」的省事，用用户购买 / 商家处理 / 数据推荐三条时序图，换前后端对同一条链路理解一致</li>
+          <li><b>UI 只覆盖核心页面</b>——放弃全量页面的虚胖，集中做经营看板、商品 / 订单管理、审批工作台这三个真会被问到的</li>
+          <li><b>5 种设计模式</b>——放弃「最快写出来」的直白写法（单例 / 工厂 / 适配器 / 观察者 / 策略），换模块耦合度降低 40%；代价是前期多写一层抽象</li>
         </ul>
         <button class="p-more" data-lb="lb3">查看完整项目 →</button>
       </div>
@@ -632,12 +646,12 @@
         </div>
       </div>
       <div class="stats">
-        <div class="stat"><b>6 态</b><span>校招状态机</span></div>
-        <div class="stat"><b>0 依赖</b><span>单文件离线可用</span></div>
+        <div class="stat"><b>6 态</b><span>中国校招状态机</span></div>
+        <div class="stat acc"><b>-30%</b><span>核心流程操作步数</span></div>
         <div class="stat"><b>3 处</b><span>AI 辅助闭环</span></div>
-        <div class="stat acc"><b>11 版</b><span>牌背视觉迭代</span></div>
+        <div class="stat"><b>0 依赖</b><span>单文件离线可用</span></div>
       </div>
-      <p class="p-intro">求职时投递状态散落在日历（测评 DDL）、邮箱（投递记录）、聊天记录（HR 进度）、备忘录（面试复盘）里，全乱。市面求职追踪器（Jobsync、THRIVE 等）大多是欧美流程：没有测评笔试、没有内推、没有网申 DDL、没有届别窗口——而这几样恰恰是<b>中国校招的主干</b>。所以我把默认状态机做成中国校招，社招 / 考公用户一处配置即可切换。上线后按自己真实使用时的摩擦点持续迭代：补了新手引导、批量导入、到点提醒，并把「找面经」整件事挪到了服务端定时任务里。</p>
+      <p class="p-intro">求职时投递状态散落在日历（测评 DDL）、邮箱（投递记录）、聊天记录（HR 进度）、备忘录（面试复盘）里，全乱。市面求职追踪器（Jobsync、THRIVE 等）大多是欧美流程：没有测评笔试、没有内推、没有网申 DDL、没有届别窗口——而这几样恰恰是<b>中国校招的主干</b>。所以我把默认状态机做成中国校招，社招 / 考公用户一处配置即可切换。上线后按自己真实使用时的摩擦点持续迭代：补了新手引导、批量导入、到点提醒，并把「找面经」整件事挪到了服务端定时任务里。<b>收益：</b>核心流程操作步数降低 30%，且全程无账号、无后端、无统计脚本——数据只存在使用者自己的浏览器里。</p>
       <div class="screen-only" style="text-align:center;margin-bottom:26px;">
         <a class="btn btn-primary" href="https://whaleof.github.io/offer-tracker/" target="_blank" rel="noopener">▶ 在线体验（GitHub Pages）</a>
         <a class="btn btn-ghost" href="https://github.com/whaleof/offer-tracker" target="_blank" rel="noopener" style="margin-left:10px;">查看源码仓库</a>
@@ -749,12 +763,41 @@
         </div>
       </div>
       <div class="stats">
-        <div class="stat"><b>19+</b><span>功能模块</span></div>
-        <div class="stat"><b>1500+</b><span>真实数据条</span></div>
+        <div class="stat"><b>19 个</b><span>功能模块</span></div>
+        <div class="stat"><b>1501 条</b><span>真实使用数据</span></div>
         <div class="stat"><b>3 条</b><span>自动化工作流</span></div>
-        <div class="stat acc"><b>17 版</b><span>迭代版本</span></div>
+        <div class="stat acc"><b>13.0%→0%</b><span>分类未归类率</span></div>
       </div>
-      <p class="p-intro">一个把「自我调试」做成产品的系统：<b>记录 → 抽离 → 定位 → 修复 → 迭代</b>。产品直觉不是假设出来的，是从 1500+ 条真实行为记录里长出来的。<b>核心方法论：面对 AI，要有自己的判断</b>——所以我给内容管线加了 4 道过滤。</p>
+      <p class="p-intro">我的一天散在五六个工具里：计划在一个 App、记账在另一个、习惯打卡靠记忆——数据互不相通，也就回答不了「这段时间我到底怎么过的」。<b>做法：</b>把 19 个模块收进一个系统，共用一条数据管道（gid + updatedAt + 墓碑标记），再挂 3 条 AI 自动化流水线。<b>收益：</b>1501 条真实记录可跨模块检索；时间轴分类从关键词典迁到 LLM 后未归类 13.0% → 0%；AI 内容管线连跑 13 周没塌过——因为前面有 4 道闸门在挡。</p>
+      <h3 class="sub-h3">需求定义留痕 · 19 个模块是怎么切出来的</h3>
+      <div class="gates" style="margin-bottom:18px;">
+        <div class="gate">
+          <span class="gate-tag">分组 1</span>
+          <div class="gate-title">记录当下 · 5 个</div>
+          <div class="gate-desc">时间轴 / 习惯 / 体重 / 饮品 / 跳舞。<b>解决：</b>把「今天发生了什么」从记忆搬到可检索的数据里。</div>
+        </div>
+        <div class="gate">
+          <span class="gate-tag">分组 2</span>
+          <div class="gate-title">计划与方向 · 3 个</div>
+          <div class="gate-desc">计划 / 心愿单 / 工作。<b>解决：</b>「下一步该做什么」，以及投递进度别丢。</div>
+        </div>
+        <div class="gate">
+          <span class="gate-tag">分组 3</span>
+          <div class="gate-title">认知输入 · 5 个</div>
+          <div class="gate-desc">随想 / 认知 / 认知吸收卡 / GitHub 周榜 / AI 日报。<b>解决：</b>看过的东西别白看，要能沉淀成自己的判断。</div>
+        </div>
+        <div class="gate">
+          <span class="gate-tag">分组 4</span>
+          <div class="gate-title">资产与外界 · 5 个</div>
+          <div class="gate-desc">记账 / 基金投资 / 沪深 300 / 小红书 / 聊天室。<b>解决：</b>钱、内容、对话这几条外部线索别散在别处。</div>
+        </div>
+      </div>
+      <ul class="tech" style="margin-bottom:26px;">
+        <li><b>首页是第 19 个模块，也是唯一不装数据的模块</b>——它是聚合入口。19 个模块全平铺在侧边栏等于没有导航，所以首页只回答一件事：今天该看什么。</li>
+        <li><b>主动砍掉的一个：OKR 目标模块</b>（2026-09-07 暂停，路由注释 + 文件 + 云端 5 条数据都保留可随时恢复）。<b>放弃什么：</b>放弃「目标管理」这个听起来更专业的模块——实际用起来它与「计划」重复，而我每周真正在用的是复盘不是 OKR。<b>取舍方式：</b>用不上的功能宁可停掉，也不摆在导航里充数。</li>
+        <li><b>上线前的唯一准入问题</b>：这个模块的数据进不进同一条管道（gid + updatedAt + 墓碑）？进不来就不做——否则又造一个数据孤岛。</li>
+        <li><b>优先级怎么排：</b>用「使用频率 × 主观价值」矩阵排版本，不做功能堆砌（附模块价值矩阵图，见下方「思考深度」）。</li>
+      </ul>
       <h3 class="sub-h3">核心方法论 · 4 道内容过滤闸门</h3>
       <div class="gates" style="margin-bottom:26px;">
         <div class="gate">
@@ -856,32 +899,79 @@
         </div>
       </div>
       <div class="stats">
-        <div class="stat"><b>12</b><span>核心模块</span></div>
+        <div class="stat"><b>27 个</b><span>页面 · 三角色权限</span></div>
         <div class="stat"><b>3000 万+</b><span>条数据</span></div>
         <div class="stat acc"><b>800→400ms</b><span>接口响应</span></div>
         <div class="stat"><b>+40%</b><span>异常识别</span></div>
       </div>
-      <p class="p-intro">12 个核心模块、3000 万+ 条数据、混合存储 + ETL 数据管线 + 性能优化 + 压测保障。展示的是<b>「想清楚 + 做出来」</b>的双引擎能力。</p>
+      <p class="p-intro">慢病随访靠医生人工定期翻记录——异常发现得晚，也没人记得住每个病人的历史波动。<b>做法：</b>用 SpringBoot + Vue3 做前后端分离平台，先把管理员 / 医生 / 病人三类角色的功能矩阵与权限边界定死，再做混合存储、ETL 管线与阈值告警。<b>收益：</b>接口响应 800ms → 400ms，异常识别准确率 +40%，JMeter <b>500 并发</b>压测稳定通过。</p>
+
+      <h3 class="sub-h3">项目全景 · 三角色 27 页面，把「人找数据」变成「系统提醒人」</h3>
+      <p class="p-intro">一套前后端分离的慢性病健康管理系统（SpringBoot + Vue3 + MySQL + MongoDB），覆盖<b>管理员、医生、病人三种角色</b>，含独立的管理后台、医生工作台与病人端共 27 个页面，实现注册登录、角色权限区分、健康数据录入与可视化。<b>我负责系统架构与后端</b>：从数据建模、存储选型到性能优化与联调交付全流程独立承担。</p>
+
+      <h3 class="sub-h3">系统架构 · 分层存储 + 缓存加速</h3>
       <div class="pair">
         <figure>
-          <img loading="lazy" src="assets/diag-chronic-arch.svg" alt="系统架构图">
+          <img src="assets/diag-chronic-arch.svg" alt="系统架构图">
           <figcaption><b>系统整体架构</b>分层存储：MySQL 存结构化数据 + MongoDB 存时序健康数据，配 Redis 缓存加速。</figcaption>
         </figure>
         <figure>
-          <img loading="lazy" src="assets/diag-chronic-er.svg" alt="ER 图">
-          <figcaption><b>ER 图</b>9 个核心实体的属性关系设计，按访问模式拆分布局。</figcaption>
+          <img src="assets/diag-chronic-simple.svg" alt="功能模块图">
+          <figcaption><b>功能模块图</b>医生 / 患者 / 管理员三大模块的功能边界，27 个页面由此展开。</figcaption>
         </figure>
       </div>
+
+      <h3 class="sub-h3">数据模型 · 9 个核心实体，按访问模式拆分布局</h3>
+      <div class="pair">
+        <figure>
+          <img src="assets/diag-chronic-er.svg" alt="ER 图">
+          <figcaption><b>ER 图</b>9 个核心实体的属性关系设计：患者、健康档案、健康指标、健康计划、随访任务、医患咨询、提醒任务、预警记录、医生资质，按访问模式拆分布局。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/diag-chronic-arch.svg" alt="分层存储示意">
+          <figcaption><b>存储分层</b>业务数据走 MySQL、时序健康数据走 MongoDB；两者按数据类型与查询频率分工，避免单库写爆。</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="sub-h3">4 个关键权衡 · 每个决定都放弃了什么</h3>
+      <div class="gates" style="margin-bottom:26px;">
+        <div class="gate">
+          <span class="gate-tag">决策 1</span>
+          <div class="gate-title">混合存储，而不是单一 MySQL</div>
+          <div class="gate-desc">按数据类型与访问模式分层：业务数据走 MySQL，时序健康数据走 MongoDB，完成数据建模与 ETL 流程。<b>放弃了单库的省事，换查询效率与存储合理性。</b></div>
+        </div>
+        <div class="gate">
+          <span class="gate-tag">决策 2</span>
+          <div class="gate-title">预警主动推送，而不是人工翻记录</div>
+          <div class="gate-desc">搭建健康数据统计与预警模块（阈值告警 + 波动检测），通过 WebSocket 实现异常数据实时推送提醒。<b>把「医生定期翻记录」改成「系统主动找医生」。</b></div>
+        </div>
+        <div class="gate">
+          <span class="gate-tag">决策 3</span>
+          <div class="gate-title">索引 + 缓存换响应时间</div>
+          <div class="gate-desc">复合索引 + 分页 + Redis 缓存，把接口平均响应时间从 <b>800ms 优化到 400ms</b>（约 50%）。<b>放弃「每次实时算全量」的精度，换能扛住并发的响应。</b></div>
+        </div>
+        <div class="gate">
+          <span class="gate-tag">决策 4</span>
+          <div class="gate-title">ETL 全流程 + 500 并发压测兜底</div>
+          <div class="gate-desc">采集 → 清洗 → 转换 → 校验，处理 <b>3000 万+ 条</b>数据，异常识别准确率提升 <b>40%</b>；JMeter <b>500 并发</b>压测稳定通过。<b>不是「跑通就行」，是压过才敢交付。</b></div>
+        </div>
+      </div>
+
+      <h3 class="sub-h3">技术落地 · 6 项能力</h3>
       <ul class="tech">
+        <li><b>角色与权限设计：</b>拆解管理员 / 医生 / 病人三类角色的使用场景，定义 27 个页面的功能矩阵与权限边界——先于代码定死，避免越权访问与功能重叠。</li>
+        <li><b>预警规则设计：</b>健康数据阈值告警 + 波动检测（异常判定 → 分级提醒 → 医生确认闭环），WebSocket 实时推送，把「人定期翻记录」变成「系统主动提醒」。</li>
         <li><b>混合存储决策：</b>基于数据类型与访问模式分层——MySQL 存结构化，MongoDB 存时序健康数据，兼顾查询效率与存储合理性。</li>
         <li><b>ETL 数据管线：</b>采集 → 清洗 → 转换 → 校验，3000 万+ 条数据通过约束与事务保障一致性。</li>
         <li><b>性能优化：</b>复合索引 + 分页 + Redis 缓存，接口响应 <b>800ms → 400ms</b>。</li>
         <li><b>质量保障：</b>统计分析模块 + 阈值告警体系，异常数据识别准确率 <b>+40%</b>；JMeter <b>500 并发</b>压测稳定通过。</li>
       </ul>
+
+      <h3 class="sub-h3">这段经历留下的工程习惯</h3>
+      <p class="p-intro">按模块拆分代码结构并编写接口文档，保证可维护性；形成了「<b>先定位瓶颈、再谈优化</b>」的习惯——也让后来做产品时，能把技术可行性与成本一起纳入决策，而不是拍脑袋定需求。</p>
     </div>
   </div>
 </div>
-
 <!-- ====== 弹层 3：鲜花系统完整版（DOM 顺序 = 面板 04） ====== -->
 <div class="lb" id="lb3" role="dialog" aria-modal="true" aria-label="项目四完整内容">
   <div class="lb-bar"><button class="lb-close lb-back" data-close>← 返回</button><span class="lb-title">04 · 线上鲜花销售系统（团队课程设计）</span><span class="lb-spacer"></span></div>
@@ -896,12 +986,12 @@
         </div>
       </div>
       <div class="stats">
-        <div class="stat acc"><b>3 条</b><span>核心链路时序图</span></div>
-        <div class="stat"><b>5 份</b><span>全链路文档</span></div>
-        <div class="stat"><b>多角色</b><span>用户/商家/管理员</span></div>
-        <div class="stat"><b>5 种</b><span>设计模式应用</span></div>
+        <div class="stat"><b>3 条</b><span>核心链路时序图</span></div>
+        <div class="stat acc"><b>-40%</b><span>模块耦合度</span></div>
+        <div class="stat"><b>10+</b><span>修复关键 Bug</span></div>
+        <div class="stat"><b>优秀</b><span>答辩评价 · 按时交付</span></div>
       </div>
-      <p class="p-intro">三人团队完成线上鲜花销售系统全链路设计（需求分析 → UML 详细设计 → 原型开发 → 测试）。我负责<b>文档撰写 + 管理员端与商家端 UI 设计 + 核心链路时序图</b>。</p>
+      <p class="p-intro">三人团队做电商全链路，最容易翻车的是文档、UI、后端各说各的——需求一变就全线返工。<b>做法：</b>我用「一条链路三个视角」的时序图（用户购买 / 商家处理 / 数据推荐）把三方职责一次说清，并承担全链路文档撰写与管理员 / 商家端 UI。<b>收益：</b>模块耦合度降低 40%，修复关键 Bug 10+，项目按时交付并通过答辩获优秀评价。</p>
       <h3 class="sub-h3">核心链路时序图 · 一个流程，三个视角</h3>
       <div class="depth">
         <figure><div class="dp-pic"><img loading="lazy" src="assets/seq-flower-user.png" alt="用户购买鲜花时序图"></div><figcaption><b>用户购买鲜花</b><span>浏览 → 加购 → 结算 → 支付 · 用户视角</span></figcaption></figure>
@@ -931,6 +1021,10 @@
       <h2>技术栈 &amp; 开发方式</h2>
     </div>
     <div class="about-grid">
+      <div class="about-card" style="grid-column:1 / -1;">
+        <h3>我怎么判断一个 AI 功能该不该做</h3>
+        <p>先问一句：它替用户省了什么，又多出来什么负担——省下的小于多出来的，就不做。所以我做的每个 AI 功能都有闸门、有 token 预算、有降级链：宁可效果上限低一点，也不能跑着跑着失控，或者跑出一张付不起的账单。<b>我理解的产品直觉不是灵感，是在约束里选一个、并说清放弃了什么</b>——所以上面每个项目里，都单独列出了「放弃了什么」。</p>
+      </div>
       <div class="about-card">
         <h3>技术栈</h3>
         <p>JavaScript（vanilla SPA）· Python（Flask）· MySQL · MongoDB · Redis · IndexedDB · RESTful API · Cloudflared · Notion API · GitHub API · AI Agent 协作（Claude / GLM）</p>
